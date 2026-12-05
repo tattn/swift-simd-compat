@@ -54,6 +54,15 @@ public func simd_abs<V: SIMD>(_ v: V) -> V where V.Scalar: FloatingPoint {
 }
 
 @inlinable
+public func simd_sign<V: SIMD>(_ v: V) -> V where V.Scalar: FloatingPoint {
+    var result = V()
+    for index in result.indices where v[index] != 0 && !v[index].isNaN {
+        result[index] = V.Scalar(signOf: v[index], magnitudeOf: 1)
+    }
+    return result
+}
+
+@inlinable
 public func simd_min<V: SIMD>(_ a: V, _ b: V) -> V where V.Scalar: FloatingPoint {
     pointwiseMin(a, b)
 }

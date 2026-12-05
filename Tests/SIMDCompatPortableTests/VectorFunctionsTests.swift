@@ -19,6 +19,7 @@ struct VectorFunctionsTests {
             #expect(isClose(SIMDCompatPortable.simd_normalize(a), simd.simd_normalize(a)))
             #expect(isClose(SIMDCompatPortable.simd_cross(a, b), simd.simd_cross(a, b)))
             #expect(SIMDCompatPortable.simd_abs(a) == simd.simd_abs(a))
+            #expect(SIMDCompatPortable.simd_sign(a) == simd.simd_sign(a))
             #expect(SIMDCompatPortable.simd_min(a, b) == simd.simd_min(a, b))
             #expect(SIMDCompatPortable.simd_max(a, b) == simd.simd_max(a, b))
             #expect(SIMDCompatPortable.simd_clamp(a, -abs(b), abs(b)) == simd.simd_clamp(a, -abs(b), abs(b)))
@@ -68,6 +69,14 @@ struct VectorFunctionsTests {
     @Test func absClearsTheSignOfZero() {
         let vector = SIMD3<Float>(-0.0, -1, 2)
         #expect(SIMDCompatPortable.simd_abs(vector).x.sign == simd.simd_abs(vector).x.sign)
+    }
+
+    @Test func signOfZeroAndNaNIsZero() {
+        let vector = SIMD4<Float>(0, -0.0, .nan, -.infinity)
+        let portable = SIMDCompatPortable.simd_sign(vector)
+        let apple = simd.simd_sign(vector)
+        #expect(portable == apple)
+        #expect(portable.y.sign == apple.y.sign)
     }
 }
 #endif
